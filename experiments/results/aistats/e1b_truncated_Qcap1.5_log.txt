@@ -1,0 +1,24 @@
+[N=32 B=24 eta=0.938] S_c covers 65% of the enclosure (16.6 bins)  (0.0s)
+  LP (tol=default) failed: (HiGHS Status 4: Solve error)
+  LP (tol=1e-10) failed: (HiGHS Status 0: Not Set)
+  LP (tol=1e-10_Wform) failed: (HiGHS Status 0: Not Set)
+   f-domain from kaiser_tuned      : Omega_S=0.000667 Omega_full=8.25 Q/qmin=1.52 far=0.0001 (12s)
+   f-domain from kaiser_ramp       : Omega_S=0.0434 Omega_full=8.86 Q/qmin=1.53 far=0.002 (52s)
+   f-domain from cheb_tuned        : Omega_S=0.000284 Omega_full=8.32 Q/qmin=1.51 far=6.4e-05 (7s)
+   f-domain from dpss_ramp         : Omega_S=0.0142 Omega_full=8.86 Q/qmin=1.52 far=0.002 (64s)
+   f-domain from full_opt          : Omega_S=0.0211 Omega_full=8.86 Q/qmin=1.53 far=0.0018 (63s)
+  trunc_opt = f_cheb_tuned: Omega_S=0.000284, Q/qmin=1.51, far=6.4e-05, cert=0.000185
+  realised trace distance (mean over instances): kaiser_tuned: 9.21e-06 (max 1.2e-05) | cheb_tuned: 2.44e-06 (max 3.1e-06) | kaiser_ramp: 6.55e-03 (max 8.4e-03) | full_opt: 2.04e-03 (max 2.6e-03) | trunc_opt: 1.37e-05 (max 1.9e-05)
+[N=32 B=32 eta=1.250] S_c covers 49% of the enclosure (12.4 bins)  (202.1s)
+  LP (tol=default) failed: (HiGHS Status 4: Solve error)
+  LP (tol=1e-10) failed: (HiGHS Status 0: Not Set)
+  LP (tol=1e-10_Wform) failed: (HiGHS Status 0: Not Set)
+   f-domain from kaiser_tuned      : Omega_S=0.00144 Omega_full=16.9 Q/qmin=1.53 far=0.00021 (24s)
+   f-domain from kaiser_ramp       : Omega_S=0.306 Omega_full=16.9 Q/qmin=1.53 far=0.0032 (11s)
+   f-domain from cheb_tuned        : Omega_S=0.000637 Omega_full=16.2 Q/qmin=1.53 far=8.9e-05 (6s)
+   f-domain from dpss_ramp         : Omega_S=0.219 Omega_full=16.9 Q/qmin=1.53 far=0.0025 (12s)
+   f-domain from full_opt          : Omega_S=0.228 Omega_full=16.9 Q/qmin=1.53 far=0.0027 (10s)
+  trunc_opt = f_cheb_tuned: Omega_S=0.000637, Q/qmin=1.53, far=8.9e-05, cert=0.000274
+  realised trace distance (mean over instances): kaiser_tuned: 2.33e-05 (max 2.9e-05) | cheb_tuned: 5.90e-06 (max 7.6e-06) | kaiser_ramp: 9.44e-02 (max 1.3e-01) | full_opt: 3.94e-02 (max 5.3e-02) | trunc_opt: 2.37e-05 (max 3.6e-05)
+saved figure fig_e1b_truncated_Qcap1.5
+done in 270.4s

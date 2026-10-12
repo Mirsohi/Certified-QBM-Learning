@@ -1,0 +1,7 @@
+rect         Omega=5.53595 trace_bound=0.881841 qmin=0.0524211 guard_survival_min=0.0848998
+sine         Omega=1.86949 trace_bound=0.436073 qmin=0.162751 guard_survival_min=0.210793
+hann         Omega=1.50484 trace_bound=0.359411 qmin=0.225969 guard_survival_min=0.290953
+hamming      Omega=1.71904 trace_bound=0.405121 qmin=0.202988 guard_survival_min=0.261088
+kaiser_6     Omega=1.52801 trace_bound=0.364446 qmin=0.220744 guard_survival_min=0.284321
+kaiser_10    Omega=1.3958 trace_bound=0.335443 qmin=0.254442 guard_survival_min=0.334442
+gauss_.2N    Omega=1.60524 trace_bound=0.38107 qmin=0.210509 guard_survival_min=0.271278

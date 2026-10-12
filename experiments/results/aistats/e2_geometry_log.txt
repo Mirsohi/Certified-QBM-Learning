@@ -1,0 +1,106 @@
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.05 (guard 1.6 bins) m=0 jlo=2 gauge=1.118] cheb_tuned: Omega=0.704 qmin=0.566 | kaiser_tuned: Omega=0.702 qmin=0.568 | dpss_ramp: Omega=0.113 qmin=0.875 | taskaware: Omega=0.0921 qmin=0.889  [f_dpss_ramp] (16s, 16.4s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.05 (guard 1.6 bins) m=1 jlo=1 gauge=0.846] cheb_tuned: Omega=0.0319 qmin=0.837 | kaiser_tuned: Omega=0.0478 qmin=0.824 | dpss_ramp: Omega=0.0232 qmin=0.806 | taskaware: Omega=0.00737 qmin=0.859  [lp_factor] (17s, 33.0s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.05 (guard 1.6 bins) m=2 jlo=1 gauge=0.846] cheb_tuned: Omega=0.0319 qmin=0.837 | kaiser_tuned: Omega=0.0478 qmin=0.824 | dpss_ramp: Omega=0.0232 qmin=0.806 | taskaware: Omega=0.00737 qmin=0.859  [lp_factor] (19s, 51.5s)
+[B=8 g=0.05 (guard 1.6 bins) m=3 jlo=1 gauge=0.846] cheb_tuned: Omega=0.0319 qmin=0.837 | kaiser_tuned: Omega=0.0478 qmin=0.824 | dpss_ramp: Omega=0.0232 qmin=0.806 | taskaware: Omega=0.00737 qmin=0.859  [stored] (17s, 68.5s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.05 (guard 1.6 bins) m=4 jlo=1 gauge=0.846] cheb_tuned: Omega=0.0319 qmin=0.837 | kaiser_tuned: Omega=0.0478 qmin=0.824 | dpss_ramp: Omega=0.0232 qmin=0.806 | taskaware: Omega=0.00737 qmin=0.859  [lp_factor] (20s, 88.4s)
+[B=8 g=0.1 (guard 3.2 bins) m=0 jlo=4 gauge=1.284] cheb_tuned: Omega=1.34 qmin=0.355 | kaiser_tuned: Omega=1.34 qmin=0.355 | dpss_ramp: Omega=0.00978 qmin=0.781 | taskaware: Omega=0.000631 qmin=0.780  [stored] (18s, 106.2s)
+[B=8 g=0.1 (guard 3.2 bins) m=1 jlo=3 gauge=0.939] cheb_tuned: Omega=0.149 qmin=0.837 | kaiser_tuned: Omega=0.119 qmin=0.862 | dpss_ramp: Omega=0.000878 qmin=0.666 | taskaware: Omega=1.54e-05 qmin=0.631  [stored] (18s, 124.0s)
+[B=8 g=0.1 (guard 3.2 bins) m=2 jlo=2 gauge=0.687] cheb_tuned: Omega=0.00256 qmin=0.700 | kaiser_tuned: Omega=0.0021 qmin=0.700 | dpss_ramp: Omega=7.45e-05 qmin=0.574 | taskaware: Omega=4.07e-06 qmin=0.574  [f_dpss_ramp] (15s, 138.7s)
+[B=8 g=0.1 (guard 3.2 bins) m=3 jlo=1 gauge=0.503] cheb_tuned: Omega=1.16e-05 qmin=0.516 | kaiser_tuned: Omega=3.88e-05 qmin=0.517 | dpss_ramp: Omega=7.46e-06 qmin=0.496 | taskaware: Omega=3.47e-06 qmin=0.496  [f_dpss_ramp] (10s, 149.1s)
+[B=8 g=0.1 (guard 3.2 bins) m=4 jlo=1 gauge=0.503] cheb_tuned: Omega=1.16e-05 qmin=0.516 | kaiser_tuned: Omega=3.88e-05 qmin=0.517 | dpss_ramp: Omega=7.46e-06 qmin=0.496 | taskaware: Omega=3.46e-06 qmin=0.496  [f_prev_m] (9s, 157.8s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.15 (guard 4.8 bins) m=0 jlo=5 gauge=1.074] cheb_tuned: Omega=0.471 qmin=0.699 | kaiser_tuned: Omega=0.424 qmin=0.733 | dpss_ramp: Omega=3.75e-05 qmin=0.518 | taskaware: Omega=2.45e-06 qmin=0.518  [f_dpss_ramp] (18s, 175.7s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.15 (guard 4.8 bins) m=1 jlo=4 gauge=0.751] cheb_tuned: Omega=0.0162 qmin=0.760 | kaiser_tuned: Omega=0.00772 qmin=0.764 | dpss_ramp: Omega=1.94e-06 qmin=0.430 | taskaware: Omega=8.9e-07 qmin=0.430  [f_dpss_ramp] (14s, 189.8s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.15 (guard 4.8 bins) m=2 jlo=3 gauge=0.526] cheb_tuned: Omega=0.000133 qmin=0.542 | kaiser_tuned: Omega=4.56e-05 qmin=0.542 | dpss_ramp: Omega=1.18e-07 qmin=0.366 | taskaware: Omega=8.37e-08 qmin=0.366  [f_dpss_ramp] (19s, 208.6s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.15 (guard 4.8 bins) m=3 jlo=2 gauge=0.368] cheb_tuned: Omega=4.09e-07 qmin=0.383 | kaiser_tuned: Omega=1.13e-06 qmin=0.384 | dpss_ramp: Omega=8.51e-09 qmin=0.303 | taskaware: Omega=8.5e-09 qmin=0.303  [f_dpss_ramp] (12s, 220.8s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.15 (guard 4.8 bins) m=4 jlo=1 gauge=0.257] cheb_tuned: Omega=1.37e-09 qmin=0.270 | kaiser_tuned: Omega=6.85e-09 qmin=0.271 | dpss_ramp: Omega=7.79e-10 qmin=0.262 | taskaware: Omega=7.79e-10 qmin=0.262  [f_dpss_ramp] (12s, 233.0s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.2 (guard 6.4 bins) m=0 jlo=7 gauge=1.284] cheb_tuned: Omega=1.15 qmin=0.423 | kaiser_tuned: Omega=1.14 qmin=0.423 | dpss_ramp: Omega=1.22e-06 qmin=0.368 | taskaware: Omega=5.94e-07 qmin=0.368  [f_dpss_ramp] (270s, 503.2s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.2 (guard 6.4 bins) m=1 jlo=6 gauge=0.846] cheb_tuned: Omega=0.0834 qmin=0.814 | kaiser_tuned: Omega=0.0512 qmin=0.836 | dpss_ramp: Omega=7.42e-08 qmin=0.301 | taskaware: Omega=6.12e-08 qmin=0.301  [f_dpss_ramp] (25s, 528.0s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.2 (guard 6.4 bins) m=2 jlo=5 gauge=0.558] cheb_tuned: Omega=0.00117 qmin=0.579 | kaiser_tuned: Omega=0.000146 qmin=0.578 | dpss_ramp: Omega=6.46e-09 qmin=0.241 | taskaware: Omega=6.39e-09 qmin=0.241  [f_dpss_ramp] (24s, 551.8s)
+[B=8 g=0.2 (guard 6.4 bins) m=3 jlo=4 gauge=0.368] cheb_tuned: Omega=5.54e-06 qmin=0.386 | kaiser_tuned: Omega=3.22e-06 qmin=0.387 | dpss_ramp: Omega=4.47e-10 qmin=0.200 | taskaware: Omega=4.47e-10 qmin=0.200  [f_dpss_ramp] (15s, 566.8s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=8 g=0.2 (guard 6.4 bins) m=4 jlo=3 gauge=0.243] cheb_tuned: Omega=2.13e-08 qmin=0.258 | kaiser_tuned: Omega=2.67e-08 qmin=0.259 | dpss_ramp: Omega=8.75e-11 qmin=0.164 | taskaware: Omega=8.75e-11 qmin=0.164  [f_dpss_ramp] (15s, 582.1s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.05 (guard 1.6 bins) m=0 jlo=2 gauge=1.249] cheb_tuned: Omega=0.959 qmin=0.523 | kaiser_tuned: Omega=1.02 qmin=0.510 | dpss_ramp: Omega=0.583 qmin=0.686 | taskaware: Omega=0.934 qmin=0.529  [f_cheb_tuned] (9s, 590.8s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.05 (guard 1.6 bins) m=1 jlo=1 gauge=0.717] cheb_tuned: Omega=1.92 qmin=0.723 | kaiser_tuned: Omega=3.33 qmin=0.715 | dpss_ramp: Omega=0.618 qmin=0.683 | taskaware: Omega=0.933 qmin=0.525  [f_cheb_ramp1] (9s, 599.9s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.05 (guard 1.6 bins) m=2 jlo=1 gauge=0.717] cheb_tuned: Omega=1.92 qmin=0.723 | kaiser_tuned: Omega=3.33 qmin=0.715 | dpss_ramp: Omega=0.618 qmin=0.683 | taskaware: Omega=0.902 qmin=0.536  [f_prev_m] (10s, 609.9s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.05 (guard 1.6 bins) m=3 jlo=1 gauge=0.717] cheb_tuned: Omega=1.92 qmin=0.723 | kaiser_tuned: Omega=3.33 qmin=0.715 | dpss_ramp: Omega=0.618 qmin=0.683 | taskaware: Omega=0.875 qmin=0.546  [f_prev_m] (10s, 620.1s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.05 (guard 1.6 bins) m=4 jlo=1 gauge=0.717] cheb_tuned: Omega=1.92 qmin=0.723 | kaiser_tuned: Omega=3.33 qmin=0.715 | dpss_ramp: Omega=0.618 qmin=0.683 | taskaware: Omega=0.839 qmin=0.559  [f_prev_m] (10s, 630.5s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.1 (guard 3.2 bins) m=0 jlo=4 gauge=1.649] cheb_tuned: Omega=1.74 qmin=0.326 | kaiser_tuned: Omega=1.74 qmin=0.327 | dpss_ramp: Omega=0.0342 qmin=0.539 | taskaware: Omega=0.0489 qmin=0.524  [f_dpss_ramp] (10s, 640.4s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.1 (guard 3.2 bins) m=1 jlo=3 gauge=0.882] cheb_tuned: Omega=0.351 qmin=0.698 | kaiser_tuned: Omega=0.381 qmin=0.686 | dpss_ramp: Omega=0.00645 qmin=0.407 | taskaware: Omega=0.0089 qmin=0.405  [f_dpss_ramp] (11s, 651.9s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.1 (guard 3.2 bins) m=2 jlo=2 gauge=0.472] cheb_tuned: Omega=0.025 qmin=0.516 | kaiser_tuned: Omega=0.04 qmin=0.516 | dpss_ramp: Omega=0.000895 qmin=0.299 | taskaware: Omega=0.000913 qmin=0.299  [f_dpss_ramp] (12s, 664.4s)
+[B=16 g=0.1 (guard 3.2 bins) m=3 jlo=1 gauge=0.253] cheb_tuned: Omega=0.000648 qmin=0.286 | kaiser_tuned: Omega=0.00709 qmin=0.289 | dpss_ramp: Omega=0.00129 qmin=0.293 | taskaware: Omega=0.000431 qmin=0.286  [stored] (12s, 676.6s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.1 (guard 3.2 bins) m=4 jlo=1 gauge=0.253] cheb_tuned: Omega=0.000648 qmin=0.286 | kaiser_tuned: Omega=0.00709 qmin=0.289 | dpss_ramp: Omega=0.00129 qmin=0.293 | taskaware: Omega=0.000425 qmin=0.286  [f_prev_m] (11s, 687.2s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.15 (guard 4.8 bins) m=0 jlo=5 gauge=1.154] cheb_tuned: Omega=0.801 qmin=0.601 | kaiser_tuned: Omega=0.752 qmin=0.624 | dpss_ramp: Omega=0.000487 qmin=0.233 | taskaware: Omega=0.000168 qmin=0.233  [f_dpss_ramp] (8s, 695.1s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.15 (guard 4.8 bins) m=1 jlo=4 gauge=0.565] cheb_tuned: Omega=0.0987 qmin=0.593 | kaiser_tuned: Omega=0.0873 qmin=0.599 | dpss_ramp: Omega=5.66e-05 qmin=0.169 | taskaware: Omega=2.48e-05 qmin=0.114  [f_prev_m] (9s, 704.5s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.15 (guard 4.8 bins) m=2 jlo=3 gauge=0.276] cheb_tuned: Omega=0.00363 qmin=0.322 | kaiser_tuned: Omega=0.00608 qmin=0.325 | dpss_ramp: Omega=4.93e-06 qmin=0.119 | taskaware: Omega=2.96e-06 qmin=0.119  [f_dpss_ramp] (10s, 714.6s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.15 (guard 4.8 bins) m=3 jlo=2 gauge=0.135] cheb_tuned: Omega=4.68e-05 qmin=0.162 | kaiser_tuned: Omega=0.000128 qmin=0.164 | dpss_ramp: Omega=5.77e-07 qmin=0.087 | taskaware: Omega=5.53e-07 qmin=0.087  [f_dpss_ramp] (5s, 720.0s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.15 (guard 4.8 bins) m=4 jlo=1 gauge=0.066] cheb_tuned: Omega=3.11e-07 qmin=0.082 | kaiser_tuned: Omega=3.59e-06 qmin=0.084 | dpss_ramp: Omega=2.92e-07 qmin=0.076 | taskaware: Omega=2.63e-07 qmin=0.076  [f_dpss_ramp] (5s, 725.4s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.2 (guard 6.4 bins) m=0 jlo=7 gauge=1.649] cheb_tuned: Omega=1.57 qmin=0.414 | kaiser_tuned: Omega=1.52 qmin=0.418 | dpss_ramp: Omega=3.12e-05 qmin=0.119 | taskaware: Omega=2.1e-05 qmin=0.119  [f_dpss_ramp] (6s, 731.2s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.2 (guard 6.4 bins) m=1 jlo=6 gauge=0.717] cheb_tuned: Omega=0.291 qmin=0.653 | kaiser_tuned: Omega=0.207 qmin=0.684 | dpss_ramp: Omega=2.35e-06 qmin=0.076 | taskaware: Omega=9.88e-07 qmin=0.076  [f_dpss_ramp] (7s, 738.0s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.2 (guard 6.4 bins) m=2 jlo=5 gauge=0.311] cheb_tuned: Omega=0.0191 qmin=0.374 | kaiser_tuned: Omega=0.0151 qmin=0.363 | dpss_ramp: Omega=2.05e-07 qmin=0.053 | taskaware: Omega=1.37e-07 qmin=0.053  [f_dpss_ramp] (7s, 745.1s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.2 (guard 6.4 bins) m=3 jlo=4 gauge=0.135] cheb_tuned: Omega=0.000382 qmin=0.170 | kaiser_tuned: Omega=0.000657 qmin=0.172 | dpss_ramp: Omega=1.33e-08 qmin=0.035 | taskaware: Omega=9.53e-09 qmin=0.035  [f_dpss_ramp] (7s, 751.8s)
+experiments/taqpe.py:239: UserWarning: This window is not suitable for spectral analysis for attenuation values lower than about 45dB because the equivalent noise bandwidth of a Chebyshev window does not grow monotonically with increasing sidelobe attenuation when the attenuation is smaller than about 45 dB.
+  w = spwin.chebwin(N, at_db, sym=True)
+[B=16 g=0.2 (guard 6.4 bins) m=4 jlo=3 gauge=0.059] cheb_tuned: Omega=3.63e-06 qmin=0.077 | kaiser_tuned: Omega=7.89e-06 qmin=0.078 | dpss_ramp: Omega=8.4e-10 qmin=0.024 | taskaware: Omega=8.4e-10 qmin=0.024  [f_dpss_ramp] (3s, 755.1s)
+saved figure fig_e2_geometry
+done in 756.2s

@@ -1,0 +1,44 @@
+{
+ "kernel_nonneg_and_sums_to_one": {
+  "pass": true,
+  "detail": "worst dev 1.11e-15"
+ },
+ "statevector_equals_kernel": {
+  "pass": true,
+  "detail": "eigenstate err 3.9e-16, noncommuting joint-state err 1.2e-16"
+ },
+ "decoded_offset_is_gauge": {
+  "pass": true,
+  "detail": "state change 4.2e-17, Omega change 1.1e-16"
+ },
+ "phase_ramp_boundary_effect_info": {
+  "interior_osc_no_ramp": 0.35046037246009476,
+  "interior_osc_ramp": 0.6494626528862675,
+  "guarded_Omega_ramp_0_s_half": [
+   0.7727434489432882,
+   1.3338341653615107,
+   1.5819402485564655
+  ],
+  "note": "ramp is a translation of q in the interior model; any Omega change is a truncation/guard boundary effect"
+ },
+ "phase_ramp_covariance_interior": {
+  "pass": true,
+  "detail": "identity err 1.1e-14; translated-osc err 7.1e-15"
+ },
+ "trace_bound_never_violated_and_tight": {
+  "pass": true,
+  "detail": "max D/bound = 0.999991; two-level equality gap 5.6e-17"
+ },
+ "mixed_equals_randomisation_and_TrM": {
+  "pass": true,
+  "detail": "max rel err 2.2e-15; min eig(M_i) -1.1e-14"
+ },
+ "reference_implementation_agreement": {
+  "pass": true,
+  "detail": "max rel dev 1.1e-13"
+ },
+ "analytic_gradient_matches_finite_difference": {
+  "pass": true,
+  "detail": "rel err 4.9e-10"
+ }
+}

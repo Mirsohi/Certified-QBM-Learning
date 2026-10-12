@@ -1,0 +1,31 @@
+[B=8 model B] windows: ['kaiser_tuned', 'cheb_tuned', 'kaiser_ramp', 'pure_opt_complex', 'lp_farconstrained', 'lp_unconstrained']  (0.0s)
+   kaiser_tuned         Omega0=3.88e-05 far=2.4e-05 | floor1e-8: 4.54e-05 | phase1e-3: 0.00998 | noise1e-4 (mean): 0.000248
+   cheb_tuned           Omega0=1.16e-05 far=6.4e-06 | floor1e-8: 1.81e-05 | phase1e-3: 0.00999 | noise1e-4 (mean): 0.000273
+   kaiser_ramp          Omega0=0.000297 far=0.00023 | floor1e-8: 0.000303 | phase1e-3: 0.00982 | noise1e-4 (mean): 0.000544
+   pure_opt_complex     Omega0=5.53e-06 far=7.6e-05 | floor1e-8: 9.76e-06 | phase1e-3: 0.00999 | noise1e-4 (mean): 0.000262
+   lp_farconstrained    Omega0=6.21e-06 far=7.8e-05 | floor1e-8: 1.04e-05 | phase1e-3: 0.00998 | noise1e-4 (mean): 0.000248
+   lp_unconstrained     Omega0=6.08e-06 far=6.6e-05 | floor1e-8: 1.09e-05 | phase1e-3: 0.00999 | noise1e-4 (mean): 0.000243
+[B=8 model A] windows: ['kaiser_tuned', 'cheb_tuned', 'kaiser_ramp', 'pure_opt_complex', 'lp_farconstrained', 'lp_unconstrained']  (4.7s)
+   kaiser_tuned         Omega0=1.34 far=0.00068 | floor1e-8: 1.34 | phase1e-3: 1.34 | noise1e-4 (mean): 1.34
+   cheb_tuned           Omega0=1.34 far=0.00078 | floor1e-8: 1.34 | phase1e-3: 1.34 | noise1e-4 (mean): 1.34
+   kaiser_ramp          Omega0=0.588 far=0.7 | floor1e-8: 0.588 | phase1e-3: 0.645 | noise1e-4 (mean): 0.591
+   pure_opt_complex     Omega0=0.694 far=0.0018 | floor1e-8: 0.694 | phase1e-3: 0.704 | noise1e-4 (mean): 0.695
+   lp_farconstrained    Omega0=0.694 far=0.002 | floor1e-8: 0.694 | phase1e-3: 0.703 | noise1e-4 (mean): 0.694
+   lp_unconstrained     Omega0=1.77e-06 far=1 | floor1e-8: 8.66e-06 | phase1e-3: 0.01 | noise1e-4 (mean): 0.0114
+  unconstrained optimum N32_B16.0_g0.1_B3: Omega_train=0.000418 from pure_opt_complex far_share=0.000269 (12s)
+[B=16 model B] windows: ['kaiser_tuned', 'cheb_tuned', 'kaiser_ramp', 'pure_opt_complex', 'pure_unconstrained']  (20.8s)
+   kaiser_tuned         Omega0=0.00708 far=0.0064 | floor1e-8: 0.0257 | phase1e-3: 0.0195 | noise1e-4 (mean): 0.485
+   cheb_tuned           Omega0=0.000648 far=0.00035 | floor1e-8: 0.0213 | phase1e-3: 0.0197 | noise1e-4 (mean): 0.504
+   kaiser_ramp          Omega0=0.00454 far=0.0024 | floor1e-8: 0.0222 | phase1e-3: 0.0192 | noise1e-4 (mean): 0.524
+   pure_opt_complex     Omega0=0.00043 far=0.00027 | floor1e-8: 0.0211 | phase1e-3: 0.0198 | noise1e-4 (mean): 0.511
+   pure_unconstrained   Omega0=0.000424 far=0.00027 | floor1e-8: 0.021 | phase1e-3: 0.0198 | noise1e-4 (mean): 0.489
+  unconstrained optimum N32_B16.0_g0.1_A: Omega_train=0.000346 from v0.2_unconstrained_B16 far_share=1 (12s)
+[B=16 model A] windows: ['kaiser_tuned', 'cheb_tuned', 'kaiser_ramp', 'pure_opt_complex', 'pure_unconstrained']  (37.0s)
+   kaiser_tuned         Omega0=1.74 far=0.00076 | floor1e-8: 1.74 | phase1e-3: 1.74 | noise1e-4 (mean): 1.77
+   cheb_tuned           Omega0=1.74 far=0.00012 | floor1e-8: 1.74 | phase1e-3: 1.74 | noise1e-4 (mean): 1.78
+   kaiser_ramp          Omega0=0.725 far=0.69 | floor1e-8: 0.73 | phase1e-3: 0.868 | noise1e-4 (mean): 0.882
+   pure_opt_complex     Omega0=0.999 far=0.0016 | floor1e-8: 0.985 | phase1e-3: 1.04 | noise1e-4 (mean): 0.834
+   pure_unconstrained   Omega0=0.0007 far=1 | floor1e-8: 0.0201 | phase1e-3: 0.0203 | noise1e-4 (mean): 0.809
+saved figure fig_e3_robustness
+saved figure fig_e3_robustness_all
+done in 46.7s

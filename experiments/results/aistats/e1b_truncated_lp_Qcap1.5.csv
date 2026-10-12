@@ -1,0 +1,7 @@
+N,B,g,eta,model,m,E_cut,frac_Sc,bins_Sc,n_qubits,c,Q_cap,tol,success,message,time_s
+32,24,0.1,0.9375,B,3,0.647716,0.647716,16.5815,8,10,1.5,default,False,(HiGHS Status 4: Solve error),1.19289
+32,24,0.1,0.9375,B,3,0.647716,0.647716,16.5815,8,10,1.5,1e-10,False,(HiGHS Status 0: Not Set),1.27706
+32,24,0.1,0.9375,B,3,0.647716,0.647716,16.5815,8,10,1.5,1e-10_Wform,False,(HiGHS Status 0: Not Set),1.51801
+32,32,0.1,1.25,B,3,0.485787,0.485787,12.4361,8,10,1.5,default,False,(HiGHS Status 4: Solve error),1.4356
+32,32,0.1,1.25,B,3,0.485787,0.485787,12.4361,8,10,1.5,1e-10,False,(HiGHS Status 0: Not Set),0.826844
+32,32,0.1,1.25,B,3,0.485787,0.485787,12.4361,8,10,1.5,1e-10_Wform,False,(HiGHS Status 0: Not Set),1.06311
