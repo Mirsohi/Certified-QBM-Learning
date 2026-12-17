@@ -1,4 +1,4 @@
-"""Paper figures (round 2), rendered from the stored CSVs.  PDF + PNG in figures/aistats/, fixed palette (aistats_common.C).
+"""Paper figures (round 2), rendered from the stored CSVs.  PDF + PNG in figures/qbm/, fixed palette (qbm_common.C).
 
   fig_e1_eta_sweep       : Omega vs eta, Model A | Model B | ratios.  FILLED task-aware markers = LP-certified rows (AUDIT criterion:
                            Omega_lp > 1e-5 and |Omega_lp - Omega_exact_r| <= 5 %), OPEN = best found.  Model B also shows the certified
@@ -6,15 +6,15 @@
   fig_e5_main_2col / _1col: learning figure, one panel per (teacher, eta): loss vs iteration (expected gradients; Model B solid, Model A dotted,
                            exact black, rect grey; median + IQR) and loss vs cumulative evolution time at S = 1000 (Model B).
                            2col = 2 x 4 at 6.75 in width; 1col = 4 x 2 at 3.25 in width (fonts >= 6 pt).  fig_e5_main = the 2col version.
-  fig_e3_robustness      : re-rendered with larger legend fonts (aistats_e3_robustness.make_figures).
+  fig_e3_robustness      : re-rendered with larger legend fonts (qbm_e3_robustness.make_figures).
   fig_e1b_cert_vs_realised: certificate vs realised trace distance at eta = 1.25 for Kaiser, Chebyshev, truncated optimum (W-cap, Q_cap 1.5 and 10)
                            and the full-interval optimum.
-Usage: python aistats_paper_figures.py
+Usage: python qbm_paper_figures.py
 """
 from __future__ import annotations
 import numpy as np
 import pandas as pd
-import aistats_common as A
+import qbm_common as A
 
 R = A.RES
 plt = A.set_style()
@@ -221,5 +221,5 @@ if __name__ == "__main__":
     fig_e1()
     fig_e5("2col"); fig_e5("1col")
     fig_e1b_cert()
-    import aistats_e3_robustness as E3
+    import qbm_e3_robustness as E3
     E3.make_figures(pd.read_csv(f"{R}/e3_robustness_agg.csv"))

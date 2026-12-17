@@ -1,4 +1,4 @@
-"""AISTATS E8 -- the N = 64 rows: B in {4, 8}, Model B (m = 3) and Model A, g = 0.1.
+"""E8 -- the N = 64 rows: B in {4, 8}, Model B (m = 3) and Model A, g = 0.1.
 
 LP only (autocorr_lp.solve_lp with the far-leakage constraint, pos_mult = 64, max_cuts = 4, as in the brief; no pure-window
 multistart), followed by a single f-domain polish of the spectral factor (taqpe.optimize_pure with the far penalty,
@@ -6,14 +6,14 @@ started from the LP factor only), plus the tuned classical families (rect, Kaise
 DPSS+ramp, Chebyshev+ramp).  The LP value, the exact evaluation of the LP's own r, and the held-out Omega of the
 (polished) factor are all recorded; the LP is called reliable only if the first two agree within 5 % and Omega_lp > 1e-5
 (v0.2 criterion).  Stored v0.2 windows for N = 64, B = 4, Model A are reused.
-Outputs: results/aistats/e8_N64.csv; windows in results/aistats/windows/.
-Usage: python aistats_e8_N64.py [--quick]
+Outputs: results/qbm/e8_N64.csv; windows in results/qbm/windows/.
+Usage: python qbm_e8_N64.py [--quick]
 """
 from __future__ import annotations
 import argparse, time
 import numpy as np
 import pandas as pd
-import aistats_common as A
+import qbm_common as A
 import taqpe as T
 import autocorr_lp as L
 

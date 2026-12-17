@@ -1,4 +1,4 @@
-"""AISTATS E1b -- the thermally truncated objective at large eta.
+"""E1b -- the thermally truncated objective at large eta.
 
 Truncated design problem (Draft v0.2, Sec. "thermally truncated objective"): for n-qubit Hamiltonians the Gibbs weight
 above E_min + (n ln 2 + c)/beta is <= e^{-c}.  With S_c = [E_min, E_min + (n ln2 + c)/beta] (n = 8, c = 10 here):
@@ -43,16 +43,16 @@ far_share, the truncated certificate, and the realised trace distance on 30 rand
 Chebyshev, Kaiser+ramp, the full-interval task-aware optimum (E1 result) and trunc_opt.  Bonus: additive-floor
 sensitivity of Omega_S versus Omega_full (the truncated objective needs kernel precision e^{-(n ln2 + c)} instead of e^{-B}).
 
-Outputs: results/aistats/e1b_truncated_windows.csv, e1b_truncated_instances.csv, e1b_truncated_lp.csv,
-         e1b_truncated_floor.csv; figures/aistats/fig_e1b_truncated.{pdf,png}
-Usage: python aistats_e1b_truncated.py [--quick]
+Outputs: results/qbm/e1b_truncated_windows.csv, e1b_truncated_instances.csv, e1b_truncated_lp.csv,
+         e1b_truncated_floor.csv; figures/qbm/fig_e1b_truncated.{pdf,png}
+Usage: python qbm_e1b_truncated.py [--quick]
 """
 from __future__ import annotations
 import argparse, sys, time
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog
-import aistats_common as A
+import qbm_common as A
 import taqpe as T
 import autocorr_lp as L
 
@@ -184,7 +184,7 @@ def fdomain_truncated(S, Etrain, E_cut, f0, quick=False):
     f = T.normalize(np.asarray(f0, dtype=complex))
     stages = [(1e2, 1e0), (1e3, 1e1), (1e4, 1e2), (1e5, 1e3)] if not quick else [(1e3, 1e1), (1e4, 1e2)]
     for far_mu, cap_mu in stages:
-        f, _ = T.optimize_pure_truncated_aistats(S, E_low, Etrain, f, taus=(0.1, 0.03, 0.01, 0.003, 0.001), maxiter=300 if not quick else 100,
+        f, _ = T.optimize_pure_truncated_annealed(S, E_low, Etrain, f, taus=(0.1, 0.03, 0.01, 0.003, 0.001), maxiter=300 if not quick else 100,
                                                  far_D=FAR_D, far_delta=FAR_DELTA, far_mu=far_mu, cap_logQ=np.log(Q_CAP), cap_mu=cap_mu,
                                                  far_on="low", cap_shift=shift)
         f = T.normalize(f)

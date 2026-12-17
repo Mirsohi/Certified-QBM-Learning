@@ -4,7 +4,7 @@ Floor: Omega' ~ eps e^B/(N q_min (1-e^-eta)) (Model B); phase: Omega' ~ eps N et
 Run from experiments/.
 """
 import numpy as np, pandas as pd
-agg = pd.read_csv("results/aistats/e3_robustness_agg.csv")
+agg = pd.read_csv("results/qbm/e3_robustness_agg.csv")
 N = 32
 print("Model B: observed Omega (mean) vs universal formulas, at eps where the formula is in the linear regime (<= 0.1) and above the unperturbed Omega")
 rows = []

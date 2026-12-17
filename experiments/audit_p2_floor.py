@@ -32,16 +32,16 @@ def modelA_edge_quantities(f, S):
 
 # ---------------------------------------------------------------- (e) floor proposition on stored Model-A windows
 print("(e) Proposition prop:app-floor (i) on stored Model-A windows: e^Omega_A >= floor_i; kappa_<(a) vs 1/2; symmetric identity")
-e1 = pd.read_csv("results/aistats/e1_eta_sweep.csv")
+e1 = pd.read_csv("results/qbm/e1_eta_sweep.csv")
 v02 = pd.concat([pd.read_csv("results/exp12_windows.csv"), pd.read_csv("results/exp12_extra.csv")], ignore_index=True)
-e8 = pd.read_csv("results/aistats/e8_N64.csv")
+e8 = pd.read_csv("results/qbm/e8_N64.csv")
 rows = []
 def check_row(N, B, g, wname, f, om):
     S = T.Setup(N, B, g); q = modelA_edge_quantities(f, S)
     rows.append(dict(N=N, B=B, g=g, window=wname, Omega=om, **q, holds=np.exp(om) >= q["floor_i"] * (1 - 1e-9), symmetric=bool(np.abs(np.imag(f)).max() < 1e-12 or np.abs(np.imag(f * np.conj(f[0]))).max() < 1e-9)))
 for _, r in e1[(e1.model == "A") & e1.Omega_val.notna()].iterrows():
     key = f"N32_B{r.B}_g0.1_A__{r.window}.npy"
-    for d in ("results/aistats/windows/", "results/windows/"):
+    for d in ("results/qbm/windows/", "results/windows/"):
         try:
             f = np.load(d + key); break
         except FileNotFoundError:
@@ -59,7 +59,7 @@ for _, r in v02[(v02.model == "A") & v02.Omega_val.notna() & (v02.N.isin([16, 64
 for _, r in e8[(e8.model == "A") & e8.Omega_val.notna()].iterrows():
     key = f"N64_B{r.B}_g0.1_A__{r.window}.npy"
     try:
-        f = np.load("results/aistats/windows/" + key)
+        f = np.load("results/qbm/windows/" + key)
     except FileNotFoundError:
         continue
     check_row(64, float(r.B), 0.1, r.window, f, float(r.Omega_val))
@@ -94,7 +94,7 @@ print("\nModel-B local bound Omega_B <= Omega_Lambda + sup Lambda_out / inf Lamb
 viol = 0; n = 0
 for _, r in e1[(e1.model == "B") & e1.Omega_val.notna() & (e1.B <= 16)].iterrows():
     key = f"N32_B{r.B}_g0.1_B3__{r.window}.npy"; f = None
-    for d in ("results/aistats/windows/", "results/windows/"):
+    for d in ("results/qbm/windows/", "results/windows/"):
         try:
             f = np.load(d + key); break
         except FileNotFoundError:

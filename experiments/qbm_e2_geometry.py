@@ -1,4 +1,4 @@
-"""AISTATS E2 -- (guard width, extension) frontier of Model B at N = 32, B in {8, 16}.
+"""E2 -- (guard width, extension) frontier of Model B at N = 32, B in {8, 16}.
 
 Design variables: guard width in bins gN in {1.6, 3.2, 4.8, 6.4} (g in {0.05, 0.1, 0.15, 0.2}) and extension
 m in {0, 1, 2, 3, 4} (j_lo = max(1, ceil(gN) - m)).  For every (g, m): tuned Dolph-Chebyshev (held-out Omega, q_min) and
@@ -7,14 +7,14 @@ Chebyshev+ramp(1 bin), DPSS+ramp and the previous-m window with the far penalty)
 e^{-beta(Emin - Eref)} (constant acceptance cost of the extended reference).  Stored v0.2 windows are reused where the
 configuration exists (g in {0.05, 0.1, 0.2}, m = 3 at B = 8; m in {0,1,2,3,4} at g = 0.1, B = 8).
 Note: the energy per bin h = DeltaE / (N (1-2g)) depends on g, so eta = B/(N(1-2g)) varies with g at fixed B.
-Outputs: results/aistats/e2_geometry.csv; figures/aistats/fig_e2_geometry.{pdf,png}
-Usage: python aistats_e2_geometry.py [--quick]
+Outputs: results/qbm/e2_geometry.csv; figures/qbm/fig_e2_geometry.{pdf,png}
+Usage: python qbm_e2_geometry.py [--quick]
 """
 from __future__ import annotations
 import argparse, time
 import numpy as np
 import pandas as pd
-import aistats_common as A
+import qbm_common as A
 import taqpe as T
 import autocorr_lp as L
 

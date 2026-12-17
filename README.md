@@ -16,7 +16,7 @@ pip install -r requirements.txt
 cd experiments
 python3 exp0_tests.py                    # correctness tests (about 2 s)
 python3 audit_extra_tests.py             # additional tests
-python3 aistats_e5_learning.py --quick   # every aistats_*.py script has a --quick flag (< 2 min)
+python3 qbm_e5_learning.py --quick   # every qbm_*.py script has a --quick flag (< 2 min)
 ```
 All experiments are deterministic (fixed seeds, single-threaded NumPy/SciPy); see `REPRODUCIBILITY.md` for the full
 commands, seeds, wall times and package versions.
@@ -34,20 +34,20 @@ commands, seeds, wall times and package versions.
   `exp5_qbm.py`, `make_figures.py`, `build_tables.py` -- first-round studies (tuned and LP windows over (N, B, g), Ising
   and TFIM Hamiltonians, QBM training); results in `experiments/results/*.csv`, stored windows in
   `experiments/results/windows/*.npy` (key `N{N}_B{B}_g{g}_{model}{m}__{name}.npy`).
-* `experiments/aistats_*.py` -- the learning experiments of the paper: `aistats_e1_eta_sweep.py` (oracle quality vs
-  eta), `aistats_e1b_truncated.py` (thermally truncated objective), `aistats_e2_geometry.py`, `aistats_e3_robustness.py`
-  (perturbation benchmark), `aistats_e5_learning.py` and `aistats_e5_conformant.py` (QBM training with finite shots),
-  `aistats_e8_N64.py`, `aistats_fig_q_profiles.py`, `aistats_paper_figures.py`, `aistats_paper_numbers.py`; shared
-  helpers in `aistats_common.py`.
+* `experiments/qbm_*.py` -- the learning experiments of the paper: `qbm_e1_eta_sweep.py` (oracle quality vs
+  eta), `qbm_e1b_truncated.py` (thermally truncated objective), `qbm_e2_geometry.py`, `qbm_e3_robustness.py`
+  (perturbation benchmark), `qbm_e5_learning.py` and `qbm_e5_conformant.py` (QBM training with finite shots),
+  `qbm_e8_N64.py`, `qbm_fig_q_profiles.py`, `qbm_paper_figures.py`, `qbm_paper_numbers.py`; shared
+  helpers in `qbm_common.py`.
 * `experiments/audit_*.py` -- consistency checks of theory against code (light compute).
-* `experiments/results/aistats/` -- CSV outputs (one row per configuration or iteration, every parameter as a column),
+* `experiments/results/qbm/` -- CSV outputs (one row per configuration or iteration, every parameter as a column),
   run logs and the stored windows of these experiments (`windows/*.npy`).
-* `experiments/figures/aistats/` -- figures (PDF).
+* `experiments/figures/qbm/` -- figures (PDF).
 * `experiments/EXPERIMENT_LOG.md` -- per-experiment protocol, deviations, wall times and interpretation.
 * `REPRODUCIBILITY.md` -- environment, commands, seeds and wall times.
 * `requirements.txt` -- Python dependencies (NumPy, SciPy with HiGHS, pandas, matplotlib).
 
-`experiments/results/aistats/e5_learning.csv` (55 MB) holds the per-iteration learning trajectories of experiment E5.
+`experiments/results/qbm/e5_learning.csv` (55 MB) holds the per-iteration learning trajectories of experiment E5.
 
 ## Not yet included
 The interval-arithmetic verification pipeline of Appendix B of the paper (the interval LP-bound checker, the FLINT/arb
@@ -57,10 +57,10 @@ tables they produce, `paper_numbers.md` and `ARTIFACT_MAP.md`, will be added wit
 Appendix B documents the procedure, its remaining assumptions and the checker printout.
 
 ## Known limitation
-`experiments/taqpe.py` is the first-round version of the numerical core. `aistats_e1b_truncated.py` additionally calls
-`taqpe.optimize_pure_truncated_aistats`, an f-domain optimiser for the thermally truncated objective that was added to
+`experiments/taqpe.py` is the first-round version of the numerical core. `qbm_e1b_truncated.py` additionally calls
+`taqpe.optimize_pure_truncated_annealed`, an f-domain optimiser for the thermally truncated objective that was added to
 the core afterwards and will be added together with the verification pipeline; the LP stage of that script runs, and all
-of its stored outputs are included (`results/aistats/e1b_truncated_*.csv`, `results/aistats/windows/*trunc_opt*.npy`).
+of its stored outputs are included (`results/qbm/e1b_truncated_*.csv`, `results/qbm/windows/*trunc_opt*.npy`).
 Every other script runs with the included core.
 
 ## Citation

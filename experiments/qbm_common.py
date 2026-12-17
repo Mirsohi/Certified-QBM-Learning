@@ -1,4 +1,4 @@
-"""Shared helpers for the AISTATS experiment scripts (aistats_*.py).
+"""Shared helpers for the experiment scripts (qbm_*.py).
 
 Owned by the EXPERIMENTS agent.  Nothing here modifies existing modules; everything is built on taqpe.py,
 autocorr_lp.py and exp12_windows.py (make_setup, tune_2param, evaluate).
@@ -20,8 +20,8 @@ os.chdir(HERE)  # every script uses paths relative to experiments/
 import taqpe as T  # noqa: E402
 from exp12_windows import make_setup, tune_2param, evaluate, ramp  # noqa: E402,F401
 
-RES = os.path.join(HERE, "results", "aistats")
-FIG = os.path.join(HERE, "figures", "aistats")
+RES = os.path.join(HERE, "results", "qbm")
+FIG = os.path.join(HERE, "figures", "qbm")
 WIN_OLD = os.path.join(HERE, "results", "windows")
 WIN_NEW = os.path.join(RES, "windows")
 for _d in (RES, FIG, WIN_NEW):
@@ -64,7 +64,7 @@ def wkey(N, B, g, model, m):
 
 
 def load_window(N, B, g, model, m, name):
-    """Stored window: results/windows/ first (Draft v0.2 runs), then results/aistats/windows/ (this round)."""
+    """Stored window: results/windows/ first (Draft v0.2 runs), then results/qbm/windows/ (this round)."""
     key = wkey(N, B, g, model, m)
     for d in (WIN_OLD, WIN_NEW):
         p = os.path.join(d, f"{key}__{name}.npy")
@@ -101,7 +101,7 @@ def tune_classical(S, Etrain, which=("kaiser_tuned", "cheb_tuned", "dpss_tuned",
 
 
 def get_or_make_window(N, B, g, model, m, name, S=None, Etrain=None, verbose=True):
-    """Return the stored window, or tune it now (classical families only) and store it under results/aistats/windows."""
+    """Return the stored window, or tune it now (classical families only) and store it under results/qbm/windows."""
     f = load_window(N, B, g, model, m, name)
     if f is not None:
         return f

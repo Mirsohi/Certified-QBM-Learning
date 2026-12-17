@@ -1,12 +1,12 @@
 # Experiment log (2026-09-27)
 
-All commands run from `experiments/` on 2 CPUs.  New code: `aistats_common.py` (shared helpers, palette),
-`aistats_e5_learning.py`, `aistats_e3_robustness.py`, `aistats_e1_eta_sweep.py`, `aistats_e1b_truncated.py`,
-`aistats_e8_N64.py`, `aistats_e2_geometry.py`.  Two helper functions were appended to `taqpe.py` under
-a marker comment (`optimize_pure_truncated_aistats`; nothing above the marker was modified).
+All commands run from `experiments/` on 2 CPUs.  New code: `qbm_common.py` (shared helpers, palette),
+`qbm_e5_learning.py`, `qbm_e3_robustness.py`, `qbm_e1_eta_sweep.py`, `qbm_e1b_truncated.py`,
+`qbm_e8_N64.py`, `qbm_e2_geometry.py`.  Two helper functions were appended to `taqpe.py` under
+a marker comment (`optimize_pure_truncated_annealed`; nothing above the marker was modified).
 `exp0_tests.py`: ALL 8 PASS before and after the additions (2.0-2.3 s).
-Outputs: `results/aistats/*.csv` (+ `*_log.txt`), windows in `results/aistats/windows/` (same key convention as
-`results/windows/`), figures in `figures/aistats/` (PDF + PNG).  Every script has `--quick`, fixed seeds, and writes all
+Outputs: `results/qbm/*.csv` (+ `*_log.txt`), windows in `results/qbm/windows/` (same key convention as
+`results/windows/`), figures in `figures/qbm/` (PDF + PNG).  Every script has `--quick`, fixed seeds, and writes all
 parameters as CSV columns.  Conventions unchanged (Setup, Model A/B, absolute-throughput gauge, far_D = 4, far_delta = 1e-3,
 held-out grid 128N+1 with local refinement via `exp12_windows.evaluate`).
 
@@ -26,7 +26,7 @@ analytic gradient 5e-10).  Re-run after appending to taqpe.py: ALL PASS.
 
 ## 1. E5 -- teacher/student QBM training, tight enclosure, finite shots, resource axis  (PRIORITY 1, DONE)
 
-Command: `nohup python3 aistats_e5_learning.py > results/aistats/e5_learning_log.txt` -- wall time 174 s (10 seeds, 400 steps,
+Command: `nohup python3 qbm_e5_learning.py > results/qbm/e5_learning_log.txt` -- wall time 174 s (10 seeds, 400 steps,
 4 shot levels, 11 oracles x 2 teachers x 2 eta).  Outputs: `e5_learning.csv` (per-iteration rows, thinned: every iteration
 < 100, then every 4th, plus 150 and 399), `e5_learning_summary.csv` (one row per (teacher, B, model, window, shots)),
 `e5_lr.csv` (step-size tuning), figures `fig_e5_main` (paper figure), `fig_e5_model{A,B}_S{0,100,1000,10000}`,
@@ -41,7 +41,7 @@ Protocol (as in the brief unless marked DEVIATION):
 * Windows: Model B (m=3) and Model A: rect, Kaiser (tuned), Dolph-Chebyshev (tuned), Kaiser+ramp (tuned), stored best
   task-aware window `pure_opt_complex` (Model B: B=16 and B=32 from results/windows/; Model A: B=16 only -- there is no
   stored Model-A window at B=32 and none was optimised, so "task-aware [Model A]" exists only at eta=0.625).  Model-A
-  classical windows at B=32 were tuned now (stored in results/aistats/windows/).  `lp_farconstrained` does not exist at
+  classical windows at B=32 were tuned now (stored in results/qbm/windows/).  `lp_farconstrained` does not exist at
   B=16 (LP only for B<=8) -> skipped as the brief allows.
 * Gradient estimators: deterministic (expected value under the accepted state) and finite shots S in {100, 1000, 10000}:
   S accepted samples drawn multinomially from the accepted eigenstate distribution; each accepted eigenstate |a> yields
@@ -126,7 +126,7 @@ shot level), `fig_e5_final_vs_shots` (final loss vs S with the exact oracle at S
 
 ## 2. E3 -- robustness benchmark  (PRIORITY 2, DONE)
 
-Command: `nohup python3 aistats_e3_robustness.py > results/aistats/e3_robustness_log.txt` -- wall time 47 s.
+Command: `nohup python3 qbm_e3_robustness.py > results/qbm/e3_robustness_log.txt` -- wall time 47 s.
 Outputs: `e3_robustness.csv` (every draw), `e3_robustness_agg.csv` (mean/median/max over draws), figures
 `fig_e3_robustness` (2x3: Model A B=8 / Model B B=16) and `fig_e3_robustness_all` (4x3: all four (model, B)).
 
@@ -177,7 +177,7 @@ requirement of the full-interval objective.
 
 ## 3. E1 -- eta sweep, the main oracle-quality figure  (PRIORITY 3, DONE)
 
-Command: `nohup python3 aistats_e1_eta_sweep.py > results/aistats/e1_eta_sweep_log.txt` -- wall time 383 s
+Command: `nohup python3 qbm_e1_eta_sweep.py > results/qbm/e1_eta_sweep_log.txt` -- wall time 383 s
 (`--figures_only` regenerates table + figure from the CSV).  Outputs: `e1_eta_sweep.csv` (every window and every
 multistart start), `e1_eta_sweep_table.csv` (one row per (model, B): all Omega, q_min, far_share, LP numbers, ratios),
 figure `fig_e1_eta_sweep` (Model A | Model B | ratio panel).
@@ -234,12 +234,12 @@ In Model A everything sits at or above log 2 (certified floor), independent of e
 
 ## 4. E1b -- thermally truncated objective at large eta  (PRIORITY 4, DONE, with two documented reformulations)
 
-Commands: `nohup python3 aistats_e1b_truncated.py > results/aistats/e1b_truncated_log.txt` (wall 186 s) and
-`python3 aistats_e1b_truncated.py --Qcap 1.5 --configs 32:24,32:32 --tag _Qcap1.5` (see 4.4).  Outputs:
+Commands: `nohup python3 qbm_e1b_truncated.py > results/qbm/e1b_truncated_log.txt` (wall 186 s) and
+`python3 qbm_e1b_truncated.py --Qcap 1.5 --configs 32:24,32:32 --tag _Qcap1.5` (see 4.4).  Outputs:
 `e1b_truncated_windows.csv` (all windows and all f-domain starts: Omega_S, Omega_full, Q_ratio (=Q_eff), Q_plain,
 far_share (on S_c), far_share_full, cert_trunc, cert_full, q_min), `e1b_truncated_lp.csv` (every LP attempt),
 `e1b_truncated_instances.csv` (30 Ising n = 8 instances x 5 windows x 5 configs), `e1b_truncated_floor.csv`,
-figure `fig_e1b_truncated` (3 panels).  Windows `trunc_opt` stored in results/aistats/windows/.
+figure `fig_e1b_truncated` (3 panels).  Windows `trunc_opt` stored in results/qbm/windows/.
 
 4.1 DEVIATION (configurations).  S_c = [Emin, Emin + (n ln 2 + c)/beta] has length 15.55/B in enclosure units, so at the
 configurations named in the brief, (N, B) = (8, 8) and (16, 8), S_c covers 194 % of the enclosure: the truncated LP
@@ -265,7 +265,7 @@ The far-leakage constraint is imposed on S_c only (third deviation): above S_c i
 and it is unsatisfiable at B >= 24 (tuned Kaiser has far_share 0.9999 on the full interval at B = 32 because 1e-12
 sidelobes are amplified by e^{32}; even the best full-interval window has 0.12).  `far_share` in the CSV is on S_c,
 `far_share_full` on the whole enclosure.  A variant of the f-domain optimiser with these two options was appended to
-taqpe.py (`optimize_pure_truncated_aistats`, gradient checked: relative error 1e-8 on the smooth terms).
+taqpe.py (`optimize_pure_truncated_annealed`, gradient checked: relative error 1e-8 on the smooth terms).
 
 4.3 Which solver worked.  r-domain truncated LP (`solve_lp_truncated`, HiGHS, cutting planes, q-rows or W-rows, default and
 1e-10 tolerances): reliable at (8, 8), (16, 8) and -- with tolerance 1e-10 -- at (16, 16) (Omega_lp = 0.350 = exact 0.350;
@@ -328,7 +328,7 @@ and realises 4e-2; tuned Chebyshev is certified to 6.2e-4 by the same truncated 
 
 ## 5. E8 -- N = 64 rows  (PRIORITY 5, DONE)
 
-Command: `nohup python3 aistats_e8_N64.py > results/aistats/e8_N64_log.txt` -- wall time 271 s.  Output: `e8_N64.csv`
+Command: `nohup python3 qbm_e8_N64.py > results/qbm/e8_N64_log.txt` -- wall time 271 s.  Output: `e8_N64.csv`
 (rect, Kaiser, DPSS, Chebyshev, Kaiser+ramp, DPSS+ramp, Chebyshev+ramp, LP factor raw and polished), windows stored.
 
 | N=64, g=0.1 | B=4 (eta=0.078) Model B | B=8 (eta=0.156) Model B | B=4 Model A | B=8 Model A |
@@ -349,7 +349,7 @@ with a ramp reach the 1e-10 floor; no LP certificate available at N = 64 in doub
 
 ## 6. E2 -- (guard width, extension) frontier  (PRIORITY 6, DONE)
 
-Command: `nohup python3 aistats_e2_geometry.py > results/aistats/e2_geometry_log.txt` -- wall time 756 s.
+Command: `nohup python3 qbm_e2_geometry.py > results/qbm/e2_geometry_log.txt` -- wall time 756 s.
 Output: `e2_geometry.csv` (Chebyshev, Kaiser, DPSS+ramp, task-aware for g in {0.05, 0.1, 0.15, 0.2} = guard {1.6, 3.2, 4.8, 6.4}
 bins, m in {0..4}, B in {8, 16}, Model B), figure `fig_e2_geometry` (Omega and q_min vs m, one line per guard width).
 Task-aware = LP + polish at B = 8 (reliable only as a window, not as a bound, see E1), local f-domain best-found with 4 starts
@@ -401,7 +401,7 @@ Headline numbers (all held-out; N = 32, g = 0.1 unless stated):
 * N = 64 (E8): ramped tapers 2e-11 - 5e-10 at B = 4, 8; LP not converged (no certificate).
 * Geometry (E2): B = 8, guard 4.8 bins, m = 1: task-aware 8.9e-7 at q_min 0.43 (default geometry: 3.5e-6 at 0.50).
 
-Figures ready (figures/aistats/, PDF + PNG, fixed palette, legends present):
+Figures ready (figures/qbm/, PDF + PNG, fixed palette, legends present):
 * `fig_e1_eta_sweep` -- MAIN oracle-quality figure (Model A | Model B | ratio panel).
 * `fig_e5_main` -- MAIN learning figure (2 x 4).  Supplementary: `fig_e5_modelB_S{0,100,1000,10000}`, `fig_e5_modelA_S{...}`,
   `fig_e5_final_vs_shots`.
@@ -425,8 +425,8 @@ Things the other agents should know:
 
 ## 8. Round 2 (after AUDIT.md, Phase 1)
 
-### 8.1 Theorem-conformant learning run (`aistats_e5_conformant.py`, wall 6 s)
-Command: `python3 aistats_e5_conformant.py` (5 Ising teachers, N = 32, B = 16, eta = 0.625, Model B m = 3, tight enclosure as in E5,
+### 8.1 Theorem-conformant learning run (`qbm_e5_conformant.py`, wall 6 s)
+Command: `python3 qbm_e5_conformant.py` (5 Ising teachers, N = 32, B = 16, eta = 0.625, Model B m = 3, tight enclosure as in E5,
 lr = 1/(beta^2 m) with m = 12, T = 400; windows exact, tuned Chebyshev, best task-aware of E1 (Omega 1.28e-4, far 1.1e-4), rect;
 deterministic and S in {100, 1000}).  Outputs `e5_conformant.csv` (per iteration: loss of the iterate and of the running average
 theta_bar_t, ||g~ - g||_2 and _inf, p_acc, cumulative time), `e5_conformant_runs.csv`, `e5_conformant_summary.csv`, `fig_e5_conformant`.
@@ -443,7 +443,7 @@ Headline (medians over 5 teachers; `e5_conformant_summary.csv`):
   D x max-error term is vacuous (7 and 2.2); the theorem's noise term must be a variance/sqrt(T)-type term (note for THEORY).
 Deviation: none (lr as required; 5 seeds as allowed).
 
-### 8.2 `results/aistats/paper_numbers.md` (generated by `aistats_paper_numbers.py`)
+### 8.2 `results/qbm/paper_numbers.md` (generated by `qbm_paper_numbers.py`)
 Single source of numbers: (a) eta-sweep tables N = 32 Model B and A (all windows, q_min, far_share, Omega_lp, Omega_exact_r, CERTIFIED
 flag by the audit's criterion) and the certified N = 16 rows from `results/exp12_windows.csv`; (b) ratios; (c) E3 eps-doubling table and the
 exploit's collapse; (d) E1b at eta = 1.25 and 0.94 with the corrected certificate constant of AUDIT 1.9; (e) E5 tables per (teacher, eta, model,
@@ -454,7 +454,7 @@ New certification facts from this round's E1 LP rows: Model A, N = 32, g = 0.1 i
 N = 32, g = 0.1 is certified (Omega_lp <= 6.8e-8).  Far-leakage feasibility is reported with the paper's definition; polished LP windows sit
 at 1.0-1.7e-3 ('slightly infeasible', AUDIT item 6) and are flagged as such.
 
-### 8.3 Paper figures (`aistats_paper_figures.py`)
+### 8.3 Paper figures (`qbm_paper_figures.py`)
 `fig_e1_eta_sweep` (filled task-aware markers = LP-certified, open = best found; Model A with the log-2 line, the certified N = 32 optima and
 the certified N = 16 floor 0.46-0.52; Model B with the certified N = 16 rows dashed; ratio panel incl. the N = 16 certified ratios);
 `fig_e5_main_2col` (= `fig_e5_main`, 6.75 in, 2 x 4) and `fig_e5_main_1col` (3.25 in, 4 x 2, fonts >= 6 pt, two-line titles, legend below);
@@ -462,11 +462,11 @@ the certified N = 16 floor 0.46-0.52; Model B with the certified N = 16 rows das
 constant, full-interval certificate, and the 30 realised D_tr per window at eta = 1.25).
 
 ### 8.4 Reproducibility
-`results/aistats/REPRODUCIBILITY.md` (environment, commands, seeds, wall times, versions: Python 3.11.15, numpy 2.4.4, scipy 1.17.1 /
+`results/qbm/REPRODUCIBILITY.md` (environment, commands, seeds, wall times, versions: Python 3.11.15, numpy 2.4.4, scipy 1.17.1 /
 HiGHS via highspy 1.15.1, pandas 3.0.2, matplotlib 3.10.9, cvxpy 1.9.3 / clarabel 0.11.1 unused here; 2 x Xeon 2.10 GHz, 7 GB).
-Archive `aistats/supplementary_code.zip` (22 MB, 966 files): `experiments/*.py` (incl. the v0.1
-`kernel_reference.py` needed by test 7), `results/*.csv|json`, `results/windows/*.npy`, `results/aistats/*` (CSV, md, logs with local paths
-replaced, windows), `figures/aistats/*`, `EXPERIMENT_LOG.md` (paths relativised), `README.md`, `REPRODUCIBILITY.md`; grep for names /
+Archive `supplementary_code.zip` (22 MB, 966 files): `experiments/*.py` (incl. the v0.1
+`kernel_reference.py` needed by test 7), `results/*.csv|json`, `results/windows/*.npy`, `results/qbm/*` (CSV, md, logs with local paths
+replaced, windows), `figures/qbm/*`, `EXPERIMENT_LOG.md` (paths relativised), `README.md`, `REPRODUCIBILITY.md`; grep for names /
 e-mail / local paths: none.  Final gates: `exp0_tests.py` ALL PASS (2.0 s), `audit_extra_tests.py` ALL PASS (T9-T13).
 
 ### 8.5 Audit items addressed in my outputs
@@ -480,12 +480,12 @@ and the conformant run uses exactly 1/(beta^2 m).
 ### 8.6 Figure fixes (coordinator request) and one bookkeeping correction
 * `fig_e1_eta_sweep`: legends moved below the panels with explicit margins (no overlap with the x-axis labels), labels shortened; re-exported.
 * `fig_e5_conformant`: panel titles shortened, single suptitle with top margin, y-label shortened; re-exported.
-* `fig_q_profiles` (replaces v0.2 fig1_q_profiles; `aistats_fig_q_profiles.py`): q(E) at N = 32, B = 8, g = 0.1, Model A vs Model B (m = 3)
+* `fig_q_profiles` (replaces v0.2 fig1_q_profiles; `qbm_fig_q_profiles.py`): q(E) at N = 32, B = 8, g = 0.1, Model A vs Model B (m = 3)
   for tuned Kaiser (1.339 / 3.88e-5), Kaiser+ramp re-tuned with `exp12_windows.tune_2param` (Model A 0.588 with far 0.70, ramp -1.31 bins;
   Model B 1.96e-5, ramp -0.13 bins -- the stored v0.2 Model-B window 2.97e-4 predates the tuner fix), tuned Chebyshev (1.339 / 1.16e-5),
   and the task-aware window (Model A: 'certified optimum (LP, far-constrained)' 0.6935; Model B: 'task-aware window (best found, not
   certified)' 2.53e-6).  Palette unchanged.
-* Bookkeeping correction: `aistats_e2_geometry.py` had saved its local task-aware windows under the same key as E1 (`taskaware`) and had
+* Bookkeeping correction: `qbm_e2_geometry.py` had saved its local task-aware windows under the same key as E1 (`taskaware`) and had
   overwritten the E1 windows at (B = 8, 16; g = 0.1, m = 3) with worse ones (3.47e-6 / 4.31e-4 instead of 2.53e-6 / 1.28e-4).  Fixed: E2 now
   saves under `taskaware_e2` (its 40 windows renamed), the E1 windows were restored from their `best_found` copies, and the theorem-conformant
   run (8.1), which had loaded the overwritten B = 16 window (Omega 4.3e-4), was re-run with the E1 window (1.28e-4): all losses unchanged to
@@ -496,7 +496,7 @@ and the conformant run uses exactly 1/(beta^2 m).
 * E1b certificates: the values quoted in Sec. 4 / 8.2 above (6.2e-4 Chebyshev, 2.7e-4 truncated optimum, ...) are the SUM form with the cut at
   E_min and are valid only if the ground energy equals E_min.  The valid spectrum-agnostic certificate is the MAX form of Cor. cor:app-recipe,
   tanh(Omega_S/4) + max{1, Q_eff} e^{-c} e^{beta(E_0^+ - E_min)} with E_0^+ = E_min + 0.02 range (factor e^{0.02B/1.04} = 1.85 at B = 32, 1.59 at
-  B = 24).  Added as column `cert_trunc_max` to `aistats_e1b_truncated.py` (`eval_truncated`, `cert_trunc_max()`, `--recompute_certs`) and to
+  B = 24).  Added as column `cert_trunc_max` to `qbm_e1b_truncated.py` (`eval_truncated`, `cert_trunc_max()`, `--recompute_certs`) and to
   the stored `e1b_truncated_windows.csv` / `_Qcap1.5.csv` (computed from the stored Omega_S, Q_eff; no re-run needed).  FINAL VALUES
   (eta = 1.25, B = 32): Kaiser 9.9e-4, Chebyshev 6.1e-4, truncated optimum Q_cap = 1.5 2.9e-4, Q_cap = 10 1.0e-3, full-interval optimum 0.13,
   Kaiser+ramp 0.25; (eta = 0.94, B = 24): 5.0e-4, 3.2e-4, 1.8e-4, 7.5e-4, 1.6e-2, 3.0e-2 -- identical to `results/audit_p2_e1b_certificates.csv`
