@@ -10,20 +10,20 @@ Light compute (~1 min).  Run from experiments/.
 from __future__ import annotations
 import numpy as np, pandas as pd
 import taqpe as T
-import aistats_e5_learning as E5
+import qbm_e5_learning as E5
 
 OUT = []
 def rep(name, ok, detail):
     OUT.append((name, ok, detail)); print(f"[{'PASS' if ok else 'FAIL'}] {name}: {detail}")
 
-csv = pd.read_csv("results/aistats/e5_learning.csv", usecols=["iter", "loss", "grad_bias_max", "p_acc", "kind", "seed", "model", "window", "B", "shots"])
-summ = pd.read_csv("results/aistats/e5_learning_summary.csv")
-lrt = pd.read_csv("results/aistats/e5_lr.csv")
+csv = pd.read_csv("results/qbm/e5_learning.csv", usecols=["iter", "loss", "grad_bias_max", "p_acc", "kind", "seed", "model", "window", "B", "shots"])
+summ = pd.read_csv("results/qbm/e5_learning_summary.csv")
+lrt = pd.read_csv("results/qbm/e5_lr.csv")
 print(lrt.head(3).to_string())
 
 def load_window(B, model, wname):
     key = f"N32_B{B}_g0.1_{model}{3 if model=='B' else ''}"
-    for d, nm in [("results/windows/", wname), ("results/aistats/windows/", wname)]:
+    for d, nm in [("results/windows/", wname), ("results/qbm/windows/", wname)]:
         try:
             return np.load(f"{d}{key}__{nm}.npy")
         except FileNotFoundError:
@@ -86,7 +86,7 @@ print(L.groupby(["seed", "B"]).agg(lam_max=("lam_max", "max"), beta2m=("beta2m",
 rep("2_Hessian_lam_max<=beta^2m (theorem's L_s)", bool((L.lam_max <= L.beta2m).all()), f"max ratio lam_max/(beta^2 m) = {(L.lam_max/L.beta2m).max():.3f}; tuned step c=8 is stable iff ratio <= 2/8 = 0.25 along the trajectory")
 
 # ---------------------------------------------------------------- (3) conformant run
-cf = pd.read_csv("results/aistats/e5_conformant.csv")
+cf = pd.read_csv("results/qbm/e5_conformant.csv")
 last = cf[cf["iter"] == cf["iter"].max()]
 m_, R_, Tn = 12, 1.0, 400
 print("\n(3) theorem-conformant run (lr = 1/(beta^2 m)):")

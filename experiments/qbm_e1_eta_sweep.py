@@ -1,4 +1,4 @@
-"""AISTATS E1 -- the main "oracle quality" figure: held-out Omega versus temperature-per-bin eta = beta h.
+"""E1 -- the main "oracle quality" figure: held-out Omega versus temperature-per-bin eta = beta h.
 
 N = 32, g = 0.1, B in {1, 2, 4, 8, 12, 16, 24, 32}  (eta = B / (N(1-2g)) = B/25.6), Model B (m = 3) and Model A.
 Windows: rect, tuned Kaiser, tuned DPSS, tuned Dolph-Chebyshev, Kaiser+ramp (also DPSS+ramp and Chebyshev+ramp as
@@ -16,15 +16,15 @@ rows predate a tuner fix (the better of stored / re-tuned is kept and flagged). 
 only when no stored LP window exists (B = 1, and B = 4 in Model A where the v0.2 LP failed).
 
 All Omega on the held-out grid (128N+1 points + local refinement, exp12_windows.evaluate).
-Outputs: results/aistats/e1_eta_sweep.csv (all windows, all starts), e1_eta_sweep_table.csv (one row per (model, B)),
-figures/aistats/fig_e1_eta_sweep.{pdf,png}.
-Usage: python aistats_e1_eta_sweep.py [--quick] [--Bs 1,2,4,8,12,16,24,32]
+Outputs: results/qbm/e1_eta_sweep.csv (all windows, all starts), e1_eta_sweep_table.csv (one row per (model, B)),
+figures/qbm/fig_e1_eta_sweep.{pdf,png}.
+Usage: python qbm_e1_eta_sweep.py [--quick] [--Bs 1,2,4,8,12,16,24,32]
 """
 from __future__ import annotations
 import argparse, time
 import numpy as np
 import pandas as pd
-import aistats_common as A
+import qbm_common as A
 import taqpe as T
 import autocorr_lp as L
 

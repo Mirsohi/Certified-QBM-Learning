@@ -1,10 +1,10 @@
-"""AISTATS E5-conformant -- QBM training with the step size of the learning theorem.
+"""E5-conformant -- QBM training with the step size of the learning theorem.
 
-Same setting as aistats_e5_learning.py (Ising teacher n = 6, tight enclosure 1.25 x spectral range, N = 32, g = 0.1,
+Same setting as qbm_e5_learning.py (Ising teacher n = 6, tight enclosure 1.25 x spectral range, N = 32, g = 0.1,
 Model B m = 3) at eta = 0.625 (B = 16), but with the step size the theorem requires, lr = 1/(beta^2 m) (m = 12
 generators; beta^2 m = L is the smoothness constant of S(eta || rho_theta), since Hess = beta^2 Cov(A) and
 lambda_max(Cov) <= m), T = 400 projected-GD steps, 5 teachers, windows: exact gradients, tuned Dolph-Chebyshev, the
-best task-aware window of E1 (results/aistats/windows/N32_B16.0_g0.1_B3__taskaware.npy, Omega = 1.28e-4, far share
+best task-aware window of E1 (results/qbm/windows/N32_B16.0_g0.1_B3__taskaware.npy, Omega = 1.28e-4, far share
 1.1e-4), rectangular; deterministic gradients and S in {100, 1000} accepted samples per gradient.
 
 Recorded per iteration: the exact loss of the iterate theta_t and of the running average theta_bar_t = (1/(t+1)) sum_{s<=t}
@@ -14,16 +14,16 @@ simulated evolution time.  The summary also reports our reading of the theorem's
 i.e. the optimisation term of projected GD with lr = 1/L plus a diameter-times-gradient-error term (the exact constants
 are the theory agent's; both terms are tabulated separately so any other combination can be formed).
 
-Outputs: results/aistats/e5_conformant.csv (per iteration), e5_conformant_summary.csv, figures/aistats/fig_e5_conformant.
-Usage: python aistats_e5_conformant.py [--quick] [--seeds 5] [--iters 400]
+Outputs: results/qbm/e5_conformant.csv (per iteration), e5_conformant_summary.csv, figures/qbm/fig_e5_conformant.
+Usage: python qbm_e5_conformant.py [--quick] [--seeds 5] [--iters 400]
 """
 from __future__ import annotations
 import argparse
 import numpy as np
 import pandas as pd
-import aistats_common as A
+import qbm_common as A
 import taqpe as T
-import aistats_e5_learning as E5
+import qbm_e5_learning as E5
 
 N, g, B = 32, 0.1, 16.0
 S_NOMINAL = 1000

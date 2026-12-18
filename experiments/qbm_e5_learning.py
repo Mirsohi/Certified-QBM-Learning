@@ -1,4 +1,4 @@
-"""AISTATS E5 -- teacher/student QBM training with a TIGHT enclosure, finite shots and a resource axis.
+"""E5 -- teacher/student QBM training with a TIGHT enclosure, finite shots and a resource axis.
 
 Fully visible QBM  H_theta = sum_l theta_l A_l,  rho_theta = e^{-beta H_theta}/Z,  loss = S(eta || rho_theta),
 gradient_l = beta (<A_l>_eta - <A_l>_rho_theta).  The quantum primitive (windowed QPE + Boltzmann acceptance on a
@@ -27,14 +27,14 @@ Learning rate: lr = c / (beta^2 m) with c tuned ONCE per (teacher, eta) on the e
 Resource axis: cumulative simulated evolution time = sum_iters (S / p_acc) * tau N (N-1)/2, tau = 2 pi (1-2g)/DeltaE,
 with S = 1000 nominal for the deterministic runs.
 
-Outputs: results/aistats/e5_learning.csv (per iteration), e5_learning_summary.csv, e5_lr.csv, figures/aistats/fig_e5_*.
-Usage: python aistats_e5_learning.py [--quick] [--seeds 10] [--iters 150]
+Outputs: results/qbm/e5_learning.csv (per iteration), e5_learning_summary.csv, e5_lr.csv, figures/qbm/fig_e5_*.
+Usage: python qbm_e5_learning.py [--quick] [--seeds 10] [--iters 150]
 """
 from __future__ import annotations
 import argparse, itertools, time
 import numpy as np
 import pandas as pd
-import aistats_common as A
+import qbm_common as A
 import taqpe as T
 
 N, g = 32, 0.1

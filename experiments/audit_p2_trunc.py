@@ -87,21 +87,21 @@ W = {}
 for B in (24.0, 32.0):
     key = f"N32_B{B}_g0.1_B3"
     W[B] = {}
-    for name, path in [("cheb_tuned", f"results/aistats/windows/{key}__cheb_tuned.npy"), ("kaiser_tuned", f"results/aistats/windows/{key}__kaiser_tuned.npy"),
-                       ("kaiser_ramp", f"results/aistats/windows/{key}__kaiser_ramp.npy"), ("full_opt", f"results/aistats/windows/{key}__taskaware.npy"),
-                       ("trunc_opt_Q10", f"results/aistats/windows/{key}__trunc_opt.npy"), ("trunc_opt_Q1.5", f"results/aistats/windows/{key}__trunc_opt_Qcap1.5.npy")]:
+    for name, path in [("cheb_tuned", f"results/qbm/windows/{key}__cheb_tuned.npy"), ("kaiser_tuned", f"results/qbm/windows/{key}__kaiser_tuned.npy"),
+                       ("kaiser_ramp", f"results/qbm/windows/{key}__kaiser_ramp.npy"), ("full_opt", f"results/qbm/windows/{key}__taskaware.npy"),
+                       ("trunc_opt_Q10", f"results/qbm/windows/{key}__trunc_opt.npy"), ("trunc_opt_Q1.5", f"results/qbm/windows/{key}__trunc_opt_Qcap1.5.npy")]:
         try:
             W[B][name] = np.load(path)
         except FileNotFoundError:
-            alt = path.replace("results/aistats/windows", "results/windows")
+            alt = path.replace("results/qbm/windows", "results/windows")
             try:
                 W[B][name] = np.load(alt)
             except FileNotFoundError:
                 print("   missing", path)
 import glob
-print("   trunc windows available:", [p.split('/')[-1] for p in glob.glob('results/aistats/windows/N32_B*trunc*')])
-dw = pd.read_csv("results/aistats/e1b_truncated_windows.csv"); dw15 = pd.read_csv("results/aistats/e1b_truncated_windows_Qcap1.5.csv")
-di = pd.read_csv("results/aistats/e1b_truncated_instances.csv")
+print("   trunc windows available:", [p.split('/')[-1] for p in glob.glob('results/qbm/windows/N32_B*trunc*')])
+dw = pd.read_csv("results/qbm/e1b_truncated_windows.csv"); dw15 = pd.read_csv("results/qbm/e1b_truncated_windows_Qcap1.5.csv")
+di = pd.read_csv("results/qbm/e1b_truncated_instances.csv")
 c = 10.0; nq = 8
 rows = []
 for B in (24.0, 32.0):

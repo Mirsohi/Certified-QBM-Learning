@@ -1,10 +1,10 @@
-"""AISTATS E3 -- robustness benchmark: why the far-leakage constraint is needed.
+"""E3 -- robustness benchmark: why the far-leakage constraint is needed.
 
 Configurations: N = 32, g = 0.1, B in {8, 16}; Model B (m = 3) and Model A (frozen decoding).
 Windows (stored in results/windows/ unless noted): tuned Kaiser, tuned Dolph-Chebyshev, Kaiser+ramp, the best
 far-constrained pure window (pure_opt_complex), and where they exist the LP optima with and without the far-leakage
 constraint (B = 8).  At B = 16 no LP exists (double precision), so an UNCONSTRAINED f-domain optimum is computed here
-(multistart, no far-leakage penalty; stored in results/aistats/windows/ as pure_unconstrained) to test whether the
+(multistart, no far-leakage penalty; stored in results/qbm/windows/ as pure_unconstrained) to test whether the
 leakage exploit appears in the f domain as well.
 
 Perturbation models (applied to the exactly evaluated kernel or window, decoding unchanged):
@@ -14,14 +14,14 @@ Perturbation models (applied to the exactly evaluated kernel or window, decoding
   (iii) window-amplitude noise      f -> f + eps xi, xi_t ~ CN(0,1) i.i.d., renormalised; eps in {1e-6 .. 1e-2}; 20 draws.
 For each we report the realised held-out Omega (grid 128N+1), the certificate tanh(Omega/4), q_min and far_share.
 
-Outputs: results/aistats/e3_robustness.csv, figures/aistats/fig_e3_robustness{,_all}.{pdf,png}
-Usage: python aistats_e3_robustness.py [--quick]
+Outputs: results/qbm/e3_robustness.csv, figures/qbm/fig_e3_robustness{,_all}.{pdf,png}
+Usage: python qbm_e3_robustness.py [--quick]
 """
 from __future__ import annotations
 import argparse, time
 import numpy as np
 import pandas as pd
-import aistats_common as A
+import qbm_common as A
 import taqpe as T
 
 N, g = 32, 0.1
